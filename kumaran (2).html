@@ -1,0 +1,5050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kumaran Gold Loan | Management System</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{
+    --gold:#d4a72c;
+    --gold-light:#f7da7c;
+    --gold-dark:#9d7417;
+
+    --navy:#06111f;
+    --navy2:#0b1b2d;
+    --card:#0f2033;
+    --card2:#13283f;
+
+    --text:#f7f5ef;
+    --muted:#91a2b7;
+
+    --border:rgba(255,255,255,.08);
+
+    --green:#34d399;
+    --red:#fb7185;
+    --orange:#fbbf24;
+    --blue:#60a5fa;
+
+    --shadow:0 25px 70px rgba(0,0,0,.35);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Inter,sans-serif;
+    background:#050e19;
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,
+input,
+select{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:260px;
+    background:linear-gradient(180deg,#091827,#040b14);
+    border-right:1px solid var(--border);
+    padding:22px 15px;
+    z-index:50;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:5px 10px 28px;
+}
+
+.logo{
+    width:45px;
+    height:45px;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    font-size:21px;
+    font-weight:900;
+    color:#261a03;
+
+    background:linear-gradient(
+        135deg,
+        var(--gold-light),
+        var(--gold-dark)
+    );
+
+    box-shadow:0 10px 30px rgba(212,167,44,.22);
+}
+
+.brand h2{
+    font-family:"Playfair Display",serif;
+    font-size:20px;
+}
+
+.brand span{
+    display:block;
+    color:var(--gold-light);
+    font-size:9px;
+    letter-spacing:2px;
+    margin-top:2px;
+}
+
+.menu-title{
+    color:#5d7188;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    padding:13px 12px 8px;
+}
+
+.nav-item{
+    width:100%;
+    border:0;
+    background:transparent;
+    color:#9aacbf;
+    border-radius:10px;
+    padding:12px 13px;
+    margin:3px 0;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    text-align:left;
+    font-size:13px;
+
+    transition:.2s;
+}
+
+.nav-item:hover{
+    color:white;
+    background:rgba(255,255,255,.04);
+}
+
+.nav-item.active{
+    color:white;
+    background:linear-gradient(
+        90deg,
+        rgba(212,167,44,.16),
+        rgba(212,167,44,.03)
+    );
+    border-left:3px solid var(--gold);
+}
+
+.nav-icon{
+    width:23px;
+    text-align:center;
+    font-size:16px;
+}
+
+.branch-card{
+    position:absolute;
+    left:15px;
+    right:15px;
+    bottom:20px;
+
+    padding:14px;
+
+    border-radius:12px;
+    background:rgba(255,255,255,.035);
+    border:1px solid var(--border);
+}
+
+.branch-card small{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.branch-card strong{
+    display:block;
+    margin:5px 0;
+    font-size:12px;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    margin-left:260px;
+    min-height:100vh;
+}
+
+.topbar{
+    height:75px;
+    padding:0 32px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    position:sticky;
+    top:0;
+    z-index:30;
+
+    background:rgba(6,16,29,.92);
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid var(--border);
+}
+
+.page-title h1{
+    font-size:21px;
+}
+
+.page-title p{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.icon-btn{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:#0c1b2d;
+    color:#cbd5e1;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding-left:12px;
+    border-left:1px solid var(--border);
+}
+
+.avatar{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+
+    display:grid;
+    place-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #e9cb69,
+        #9a7014
+    );
+
+    color:#241900;
+    font-weight:800;
+}
+
+.profile strong{
+    font-size:12px;
+}
+
+.profile small{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:2px;
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+    padding:30px;
+}
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    padding:28px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    border-radius:18px;
+
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(212,167,44,.15),
+            transparent 30%
+        ),
+        linear-gradient(
+            120deg,
+            #102238,
+            #0a1829
+        );
+
+    border:1px solid rgba(212,167,44,.17);
+
+    margin-bottom:25px;
+}
+
+.hero h2{
+    font-family:"Playfair Display",serif;
+    font-size:28px;
+}
+
+.hero h2 span{
+    color:var(--gold-light);
+}
+
+.hero p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:8px;
+    max-width:650px;
+}
+
+.hero-gold{
+    font-size:70px;
+    color:var(--gold-light);
+    opacity:.75;
+}
+
+.primary{
+    margin-top:18px;
+    border:0;
+    border-radius:9px;
+
+    padding:11px 18px;
+
+    background:linear-gradient(
+        135deg,
+        #f0ce67,
+        #a97b18
+    );
+
+    color:#211702;
+    font-weight:800;
+    font-size:12px;
+
+    transition:.2s;
+}
+
+.primary:hover{
+    transform:translateY(-1px);
+    filter:brightness(1.07);
+}
+
+.secondary{
+    border:1px solid var(--border);
+    background:#101f32;
+    color:#d0d9e4;
+    padding:10px 16px;
+    border-radius:8px;
+    font-size:11px;
+}
+
+.success-btn{
+    border:0;
+    background:#123d32;
+    color:#55e2ae;
+    padding:10px 15px;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:700;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:24px;
+}
+
+.stat{
+    position:relative;
+    overflow:hidden;
+
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+
+    padding:20px;
+}
+
+.stat::after{
+    content:"";
+    position:absolute;
+
+    width:80px;
+    height:80px;
+
+    border-radius:50%;
+
+    right:-30px;
+    top:-30px;
+
+    background:rgba(212,167,44,.06);
+}
+
+.stat-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stat-label{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.stat-icon{
+    width:34px;
+    height:34px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:9px;
+
+    background:rgba(212,167,44,.1);
+    color:var(--gold-light);
+}
+
+.stat h3{
+    font-size:24px;
+    margin-top:12px;
+}
+
+.stat-foot{
+    color:var(--green);
+    font-size:10px;
+    margin-top:7px;
+}
+
+/* ================= PANELS ================= */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:1.55fr 1fr;
+    gap:20px;
+}
+
+.panel{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+}
+
+.panel-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.panel-header h3{
+    font-size:14px;
+}
+
+.panel-header a{
+    color:var(--gold-light);
+    font-size:10px;
+    cursor:pointer;
+}
+
+/* ================= TABLE ================= */
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    text-align:left;
+    color:#667c92;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+
+    padding:10px 8px;
+
+    border-bottom:1px solid var(--border);
+}
+
+td{
+    padding:13px 8px;
+    font-size:11px;
+    border-bottom:1px solid rgba(255,255,255,.045);
+}
+
+.customer{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.customer-avatar{
+    width:30px;
+    height:30px;
+
+    border-radius:8px;
+
+    display:grid;
+    place-items:center;
+
+    background:#1a334c;
+    color:var(--gold-light);
+    font-weight:700;
+    overflow:hidden;
+}
+
+.customer-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.status{
+    padding:5px 8px;
+    border-radius:20px;
+    font-size:9px;
+}
+
+.status.active{
+    color:var(--green);
+    background:rgba(52,211,153,.1);
+}
+
+.status.pending{
+    color:var(--orange);
+    background:rgba(251,191,36,.1);
+}
+
+.status.overdue{
+    color:var(--red);
+    background:rgba(251,113,133,.1);
+}
+
+/* ================= QUICK ACTIONS ================= */
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.quick{
+    border:1px solid var(--border);
+    background:#0d1c2d;
+
+    padding:15px;
+    border-radius:11px;
+
+    color:white;
+    text-align:left;
+
+    transition:.2s;
+}
+
+.quick:hover{
+    border-color:rgba(212,167,44,.35);
+    transform:translateY(-2px);
+}
+
+.qicon{
+    font-size:19px;
+    margin-bottom:10px;
+}
+
+.quick strong{
+    display:block;
+    font-size:11px;
+}
+
+.quick span{
+    color:var(--muted);
+    font-size:9px;
+}
+
+/* ================= FORMS ================= */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.field label{
+    display:block;
+    color:#8194a9;
+    font-size:10px;
+    margin-bottom:6px;
+}
+
+.field input,
+.field select{
+    width:100%;
+    padding:10px;
+
+    background:#091727;
+    border:1px solid var(--border);
+
+    color:white;
+
+    border-radius:8px;
+
+    outline:none;
+}
+
+.field input:focus,
+.field select:focus{
+    border-color:rgba(212,167,44,.6);
+}
+
+/* ================= UPLOAD FIELDS ================= */
+
+.upload-field{
+    border:1px dashed var(--border);
+    border-radius:10px;
+    padding:12px;
+    background:#091727;
+}
+
+.upload-field label{
+    display:block;
+    color:#8194a9;
+    font-size:10px;
+    margin-bottom:8px;
+}
+
+.upload-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.upload-preview{
+    width:56px;
+    height:56px;
+    border-radius:9px;
+    overflow:hidden;
+    background:#0c1b2d;
+    border:1px solid var(--border);
+    display:grid;
+    place-items:center;
+    color:#5d7188;
+    font-size:9px;
+    flex-shrink:0;
+}
+
+.upload-preview.sig{
+    width:96px;
+    height:56px;
+    border-radius:6px;
+    background:#fff;
+}
+
+.upload-preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.upload-actions{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.upload-btn{
+    border:1px solid var(--border);
+    background:#101f32;
+    color:#d0d9e4;
+    padding:7px 11px;
+    border-radius:7px;
+    font-size:10px;
+}
+
+.upload-btn:hover{
+    border-color:rgba(212,167,44,.35);
+}
+
+.upload-clear{
+    background:transparent;
+    border:0;
+    color:#8194a9;
+    font-size:9px;
+    text-align:left;
+    padding:0;
+}
+
+/* ================= CALCULATOR ================= */
+
+.calc-result{
+    margin-top:15px;
+    padding:15px;
+
+    border-radius:10px;
+
+    background:rgba(212,167,44,.07);
+    border:1px solid rgba(212,167,44,.15);
+}
+
+.calc-result span{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.calc-result strong{
+    display:block;
+    color:var(--gold-light);
+    font-size:22px;
+    margin-top:5px;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.search-box input{
+    flex:1;
+
+    padding:12px;
+
+    background:#0c1b2d;
+    border:1px solid var(--border);
+
+    color:white;
+
+    border-radius:9px;
+    outline:none;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(9px);
+
+    display:none;
+    place-items:center;
+
+    padding:20px;
+
+    z-index:100;
+}
+
+.modal.show{
+    display:grid;
+}
+
+.modal-box{
+    width:min(700px,100%);
+    max-height:92vh;
+    overflow-y:auto;
+
+    background:#0d1c2d;
+
+    border:1px solid rgba(212,167,44,.2);
+
+    border-radius:17px;
+
+    padding:25px;
+
+    box-shadow:var(--shadow);
+}
+
+.modal-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:22px;
+}
+
+.modal-head h2{
+    font-family:"Playfair Display",serif;
+}
+
+.close{
+    border:0;
+    background:transparent;
+    color:#8fa0b5;
+    font-size:25px;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:20px;
+}
+
+/* ================= RECEIPT ================= */
+
+.receipt-modal .modal-box{
+    width:min(760px,100%);
+}
+
+.receipt{
+    background:#fff;
+    color:#18202a;
+
+    border-radius:10px;
+    overflow:hidden;
+
+    box-shadow:0 15px 45px rgba(0,0,0,.3);
+}
+
+.receipt-header{
+    padding:20px 24px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+
+    background:linear-gradient(
+        135deg,
+        #17120a,
+        #34280d
+    );
+
+    color:white;
+}
+
+.deity-img{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    overflow:hidden;
+    flex-shrink:0;
+
+    background:rgba(255,255,255,.1);
+    border:2px solid rgba(247,218,124,.55);
+
+    display:grid;
+    place-items:center;
+
+    font-size:26px;
+}
+
+.deity-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.receipt-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.receipt-logo{
+    width:45px;
+    height:45px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:11px;
+
+    background:linear-gradient(
+        135deg,
+        #f6db7b,
+        #a97a17
+    );
+
+    color:#231900;
+    font-weight:900;
+}
+
+.receipt-header h2{
+    font-family:"Playfair Display",serif;
+    font-size:20px;
+}
+
+.receipt-header small{
+    color:#d9c98e;
+    letter-spacing:2px;
+    font-size:8px;
+}
+
+.receipt-title{
+    text-align:right;
+}
+
+.receipt-title strong{
+    display:block;
+    font-size:13px;
+}
+
+.receipt-title span{
+    font-size:10px;
+    color:#d8cba5;
+}
+
+.receipt-body{
+    padding:25px;
+}
+
+.receipt-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+
+    margin-bottom:20px;
+}
+
+.info-box{
+    padding:12px;
+
+    background:#f7f7f5;
+    border:1px solid #e7e7e2;
+
+    border-radius:7px;
+}
+
+.info-box span{
+    display:block;
+    font-size:8px;
+    color:#777;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+}
+
+.info-box strong{
+    display:block;
+    font-size:11px;
+    margin-top:4px;
+}
+
+.receipt-photos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.photo-box{
+    padding:10px;
+    background:#f7f7f5;
+    border:1px solid #e7e7e2;
+    border-radius:7px;
+    text-align:center;
+}
+
+.photo-box span{
+    display:block;
+    font-size:8px;
+    color:#777;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+    margin-bottom:6px;
+}
+
+.photo-box .photo-frame{
+    width:100%;
+    height:90px;
+    border-radius:5px;
+    overflow:hidden;
+    background:#e9e9e4;
+    display:grid;
+    place-items:center;
+    color:#9a9a92;
+    font-size:9px;
+}
+
+.photo-box.sig .photo-frame{
+    background:#fff;
+    height:60px;
+}
+
+.photo-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.photo-box.sig .photo-frame img{
+    object-fit:contain;
+}
+
+.receipt-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+.receipt-table th{
+    background:#f5f2e8;
+    color:#6f6240;
+    font-size:8px;
+}
+
+.receipt-table td{
+    color:#26303a;
+    font-size:10px;
+    padding:11px 8px;
+    border-bottom:1px solid #e7e7e2;
+}
+
+.receipt-total{
+    margin-top:18px;
+
+    padding:16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    border-radius:8px;
+
+    background:#f8f0d9;
+    border:1px solid #ead89b;
+}
+
+.receipt-total span{
+    font-size:10px;
+    color:#695b35;
+}
+
+.receipt-total strong{
+    font-size:21px;
+    color:#7e5b0b;
+}
+
+.receipt-note{
+    margin-top:18px;
+
+    font-size:8px;
+    line-height:1.6;
+
+    color:#707070;
+}
+
+.sign-seal{
+    margin-top:26px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:14px;
+}
+
+.sign-box{
+    text-align:center;
+}
+
+.sign-line{
+    height:52px;
+
+    border:1px dashed #c9c2ab;
+    border-radius:6px;
+
+    background:#fcfbf7;
+}
+
+.sign-box span{
+    display:block;
+    margin-top:6px;
+    font-size:8px;
+    letter-spacing:.4px;
+    color:#6a6a63;
+    text-transform:uppercase;
+}
+
+.receipt-license{
+    margin-top:14px;
+    padding:12px;
+
+    border-radius:7px;
+
+    background:#f7f7f5;
+    border:1px solid #e7e7e2;
+
+    font-size:9px;
+    line-height:1.7;
+    color:#4a4a45;
+}
+
+.receipt-license strong{
+    color:#26303a;
+}
+
+.receipt-footer{
+    padding:14px 25px;
+
+    background:#f7f7f5;
+
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+
+    font-size:8px;
+    color:#777;
+}
+
+.receipt-footer .foot-row{
+    display:flex;
+    justify-content:space-between;
+}
+
+.receipt-footer .foot-contact{
+    text-align:center;
+    font-weight:700;
+    color:#5c4b17;
+    letter-spacing:.3px;
+}
+
+/* ================= SUCCESS ================= */
+
+.success-box{
+    text-align:center;
+    padding:10px 0 20px;
+}
+
+.success-circle{
+    width:60px;
+    height:60px;
+
+    margin:0 auto 12px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:rgba(52,211,153,.12);
+    color:var(--green);
+
+    font-size:27px;
+}
+
+.success-box h3{
+    font-size:18px;
+}
+
+.success-box p{
+    color:var(--muted);
+    font-size:10px;
+    margin-top:5px;
+}
+
+.message-preview{
+    margin-top:15px;
+
+    padding:15px;
+
+    border-radius:9px;
+
+    background:#091727;
+    border:1px solid var(--border);
+
+    color:#cbd5e1;
+
+    font-size:10px;
+    line-height:1.7;
+
+    white-space:pre-line;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    padding:13px 18px;
+
+    border-radius:10px;
+
+    background:#102b23;
+    border:1px solid rgba(52,211,153,.25);
+
+    color:#67e8b6;
+
+    font-size:11px;
+    font-weight:600;
+
+    transform:translateY(100px);
+    opacity:0;
+
+    transition:.3s;
+
+    z-index:200;
+}
+
+.toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:800px){
+
+    .sidebar{
+        width:70px;
+        padding:15px 8px;
+    }
+
+    .brand h2,
+    .brand span,
+    .menu-title,
+    .nav-item span,
+    .branch-card{
+        display:none;
+    }
+
+    .brand{
+        justify-content:center;
+        padding-bottom:20px;
+    }
+
+    .nav-item{
+        justify-content:center;
+    }
+
+    .main{
+        margin-left:70px;
+    }
+
+    .topbar{
+        padding:0 16px;
+    }
+
+    .content{
+        padding:18px;
+    }
+
+    .hero{
+        padding:20px;
+    }
+
+    .hero-gold{
+        display:none;
+    }
+}
+
+@media(max-width:550px){
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .receipt-info{
+        grid-template-columns:1fr;
+    }
+
+    .receipt-photos{
+        grid-template-columns:1fr;
+    }
+
+    .profile div{
+        display:none;
+    }
+
+    .receipt-header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .receipt-title{
+        text-align:left;
+    }
+}
+
+/* ================= PRINT ================= */
+
+@media print{
+
+    body *{
+        visibility:hidden;
+    }
+
+    #receiptContent,
+    #receiptContent *{
+        visibility:visible;
+    }
+
+    #receiptContent{
+        position:absolute;
+        left:0;
+        top:0;
+        width:100%;
+    }
+
+    .receipt{
+        box-shadow:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="logo">K</div>
+
+        <div>
+            <h2>Kumaran</h2>
+            <span>GOLD LOAN</span>
+        </div>
+
+    </div>
+
+    <div class="menu-title">Main Menu</div>
+
+    <button class="nav-item active"
+            onclick="showSection('dashboard',this)">
+        <div class="nav-icon">⌂</div>
+        <span>Dashboard</span>
+    </button>
+
+    <button class="nav-item"
+            onclick="showSection('customers',this)">
+        <div class="nav-icon">♙</div>
+        <span>Customers</span>
+    </button>
+
+    <button class="nav-item"
+            onclick="showSection('loans',this)">
+        <div class="nav-icon">▣</div>
+        <span>Gold Loans</span>
+    </button>
+
+    <button class="nav-item"
+            onclick="showSection('payments',this)">
+        <div class="nav-icon">₹</div>
+        <span>Payments</span>
+    </button>
+
+    <div class="menu-title">Tools</div>
+
+    <button class="nav-item"
+            onclick="showSection('calculator',this)">
+        <div class="nav-icon">⌘</div>
+        <span>Gold Calculator</span>
+    </button>
+
+    <button class="nav-item"
+            onclick="showSection('reports',this)">
+        <div class="nav-icon">▤</div>
+        <span>Reports</span>
+    </button>
+
+    <button class="nav-item"
+            onclick="showSection('branding',this)">
+        <div class="nav-icon">🕉</div>
+        <span>Receipt Branding</span>
+    </button>
+
+    <div class="branch-card">
+
+        <small>Current Branch</small>
+
+        <strong>Kumaran Main Branch</strong>
+
+        <small>● System Online</small>
+
+    </div>
+
+</aside>
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div class="page-title">
+
+        <h1 id="pageTitle">
+            Dashboard
+        </h1>
+
+        <p>
+            Gold Loan Management System
+        </p>
+
+    </div>
+
+    <div class="top-actions">
+
+        <button class="icon-btn">⌕</button>
+
+        <button class="icon-btn">♧</button>
+
+        <div class="profile">
+
+            <div class="avatar">
+                KM
+            </div>
+
+            <div>
+                <strong>Kumaran Admin</strong>
+                <small>Administrator</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<div class="content">
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<section id="dashboard"
+         class="section active">
+
+    <div class="hero">
+
+        <div>
+
+            <h2>
+                Welcome to
+                <span>Kumaran Gold Loan</span>
+            </h2>
+
+            <p>
+                Manage customers, pledged gold, loans,
+                payments and receipts from one powerful dashboard.
+            </p>
+
+            <button class="primary"
+                    onclick="openLoanModal()">
+                ＋ Create New Loan
+            </button>
+
+        </div>
+
+        <div class="hero-gold">
+            ◈
+        </div>
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Total Loan Portfolio
+                </span>
+
+                <div class="stat-icon">
+                    ₹
+                </div>
+
+            </div>
+
+            <h3 id="portfolioValue">
+                ₹48.72 L
+            </h3>
+
+            <div class="stat-foot">
+                ↑ 8.4% this month
+            </div>
+
+        </div>
+
+        <div class="stat">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Active Loans
+                </span>
+
+                <div class="stat-icon">
+                    ▣
+                </div>
+
+            </div>
+
+            <h3 id="activeLoans">
+                286
+            </h3>
+
+            <div class="stat-foot">
+                ↑ 12 new this week
+            </div>
+
+        </div>
+
+        <div class="stat">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Total Customers
+                </span>
+
+                <div class="stat-icon">
+                    ♙
+                </div>
+
+            </div>
+
+            <h3 id="totalCustomers">
+                1,248
+            </h3>
+
+            <div class="stat-foot">
+                ↑ 5.2% growth
+            </div>
+
+        </div>
+
+        <div class="stat">
+
+            <div class="stat-top">
+
+                <span class="stat-label">
+                    Outstanding
+                </span>
+
+                <div class="stat-icon">
+                    ◷
+                </div>
+
+            </div>
+
+            <h3>
+                ₹9.84 L
+            </h3>
+
+            <div class="stat-foot"
+                 style="color:#fbbf24">
+                Needs attention
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD GRID -->
+
+    <div class="dashboard-grid">
+
+        <!-- RECENT LOANS -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h3>
+                    Recent Gold Loans
+                </h3>
+
+                <a onclick="showSection('loans')">
+                    View All →
+                </a>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+
+                        <th>
+                            Customer
+                        </th>
+
+                        <th>
+                            Loan ID
+                        </th>
+
+                        <th>
+                            Amount
+                        </th>
+
+                        <th>
+                            Gold
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="dashboardLoanTable">
+
+                    <tr>
+
+                        <td>
+
+                            <div class="customer">
+
+                                <div class="customer-avatar">
+                                    RK
+                                </div>
+
+                                Raj Kumar
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            KL-10284
+                        </td>
+
+                        <td>
+                            ₹85,000
+                        </td>
+
+                        <td>
+                            18.6 g
+                        </td>
+
+                        <td>
+                            <span class="status active">
+                                Active
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+
+                            <div class="customer">
+
+                                <div class="customer-avatar">
+                                    SP
+                                </div>
+
+                                Sunita P
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            KL-10283
+                        </td>
+
+                        <td>
+                            ₹1,25,000
+                        </td>
+
+                        <td>
+                            27.2 g
+                        </td>
+
+                        <td>
+                            <span class="status active">
+                                Active
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+
+                            <div class="customer">
+
+                                <div class="customer-avatar">
+                                    AR
+                                </div>
+
+                                Arun Raj
+
+                            </div>
+
+                        </td>
+
+                        <td>
+                            KL-10282
+                        </td>
+
+                        <td>
+                            ₹64,500
+                        </td>
+
+                        <td>
+                            14.8 g
+                        </td>
+
+                        <td>
+                            <span class="status pending">
+                                Pending
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+
+        <div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>
+                        Quick Actions
+                    </h3>
+
+                </div>
+
+                <div class="quick-grid">
+
+                    <button class="quick"
+                            onclick="openLoanModal()">
+
+                        <div class="qicon">
+                            ＋
+                        </div>
+
+                        <strong>
+                            New Gold Loan
+                        </strong>
+
+                        <span>
+                            Create loan account
+                        </span>
+
+                    </button>
+
+                    <button class="quick"
+                            onclick="openCustomerModal()">
+
+                        <div class="qicon">
+                            ♙
+                        </div>
+
+                        <strong>
+                            Add Customer
+                        </strong>
+
+                        <span>
+                            Register customer
+                        </span>
+
+                    </button>
+
+                    <button class="quick"
+                            onclick="showSection('payments')">
+
+                        <div class="qicon">
+                            ₹
+                        </div>
+
+                        <strong>
+                            Record Payment
+                        </strong>
+
+                        <span>
+                            Collect payment
+                        </span>
+
+                    </button>
+
+                    <button class="quick"
+                            onclick="showSection('calculator')">
+
+                        <div class="qicon">
+                            ⌘
+                        </div>
+
+                        <strong>
+                            Gold Calculator
+                        </strong>
+
+                        <span>
+                            Calculate loan value
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="panel"
+                 style="margin-top:20px">
+
+                <div class="panel-header">
+
+                    <h3>
+                        Today's Gold Rate
+                    </h3>
+
+                    <span style="font-size:10px;color:#34d399">
+                        ● Updated Today
+                    </span>
+
+                </div>
+
+                <span style="font-size:10px;color:#8fa0b5">
+                    22K Gold / gram
+                </span>
+
+                <h2 style="
+                    margin-top:6px;
+                    color:#f5d77a">
+                    ₹9,850
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     CUSTOMERS
+===================================================== -->
+
+<section id="customers"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h3>
+                Customer Management
+            </h3>
+
+            <button class="primary"
+                    style="margin:0"
+                    onclick="openCustomerModal()">
+
+                ＋ Add Customer
+
+            </button>
+
+        </div>
+
+        <div class="search-box">
+
+            <input
+                id="customerSearch"
+                placeholder="Search customer by name, phone or ID..."
+                onkeyup="searchCustomers()">
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>
+                        Customer
+                    </th>
+
+                    <th>
+                        Customer ID
+                    </th>
+
+                    <th>
+                        Phone
+                    </th>
+
+                    <th>
+                        Active Loans
+                    </th>
+
+                    <th>
+                        Total Borrowed
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="customerTable">
+
+                <tr>
+
+                    <td>
+                        Raj Kumar
+                    </td>
+
+                    <td>
+                        CUS-00124
+                    </td>
+
+                    <td>
+                        98765 43210
+                    </td>
+
+                    <td>
+                        1
+                    </td>
+
+                    <td>
+                        ₹85,000
+                    </td>
+
+                    <td>
+                        <span class="status active">
+                            Active
+                        </span>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>
+                        Sunita Prakash
+                    </td>
+
+                    <td>
+                        CUS-00123
+                    </td>
+
+                    <td>
+                        98432 11223
+                    </td>
+
+                    <td>
+                        2
+                    </td>
+
+                    <td>
+                        ₹2,15,000
+                    </td>
+
+                    <td>
+                        <span class="status active">
+                            Active
+                        </span>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     LOANS
+===================================================== -->
+
+<section id="loans"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h3>
+                Gold Loan Accounts
+            </h3>
+
+            <button class="primary"
+                    style="margin:0"
+                    onclick="openLoanModal()">
+
+                ＋ New Loan
+
+            </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>
+                        Loan ID
+                    </th>
+
+                    <th>
+                        Customer
+                    </th>
+
+                    <th>
+                        Gold Weight
+                    </th>
+
+                    <th>
+                        Purity
+                    </th>
+
+                    <th>
+                        Loan Amount
+                    </th>
+
+                    <th>
+                        Interest
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="loanTable">
+
+                <tr>
+
+                    <td>
+                        KL-10284
+                    </td>
+
+                    <td>
+                        Raj Kumar
+                    </td>
+
+                    <td>
+                        18.6 g
+                    </td>
+
+                    <td>
+                        22K
+                    </td>
+
+                    <td>
+                        ₹85,000
+                    </td>
+
+                    <td>
+                        12%
+                    </td>
+
+                    <td>
+                        <span class="status active">
+                            Active
+                        </span>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>
+                        KL-10283
+                    </td>
+
+                    <td>
+                        Sunita P
+                    </td>
+
+                    <td>
+                        27.2 g
+                    </td>
+
+                    <td>
+                        22K
+                    </td>
+
+                    <td>
+                        ₹1,25,000
+                    </td>
+
+                    <td>
+                        11.5%
+                    </td>
+
+                    <td>
+                        <span class="status active">
+                            Active
+                        </span>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     PAYMENTS
+===================================================== -->
+
+<section id="payments"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h3>
+                Payment Transactions
+            </h3>
+
+            <button class="primary"
+                    style="margin:0"
+                    onclick="showToast('Payment module ready')">
+
+                ＋ Record Payment
+
+            </button>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <span class="stat-label">
+                    Today's Collection
+                </span>
+
+                <h3>
+                    ₹76,450
+                </h3>
+
+                <div class="stat-foot">
+                    24 transactions
+                </div>
+
+            </div>
+
+            <div class="stat">
+
+                <span class="stat-label">
+                    Interest Collected
+                </span>
+
+                <h3>
+                    ₹18,240
+                </h3>
+
+                <div class="stat-foot">
+                    ↑ 6.8%
+                </div>
+
+            </div>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>
+                    Receipt
+                </th>
+
+                <th>
+                    Customer
+                </th>
+
+                <th>
+                    Loan ID
+                </th>
+
+                <th>
+                    Type
+                </th>
+
+                <th>
+                    Amount
+                </th>
+
+                <th>
+                    Date
+                </th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr>
+
+                <td>
+                    RC-58421
+                </td>
+
+                <td>
+                    Raj Kumar
+                </td>
+
+                <td>
+                    KL-10284
+                </td>
+
+                <td>
+                    Interest
+                </td>
+
+                <td>
+                    ₹8,500
+                </td>
+
+                <td>
+                    26 Aug 2026
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     CALCULATOR
+===================================================== -->
+
+<section id="calculator"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h3>
+                Gold Loan Eligibility Calculator
+            </h3>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+
+                <label>
+                    Gold Weight (grams)
+                </label>
+
+                <input
+                    id="goldWeight"
+                    type="number"
+                    placeholder="Example: 25">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Gold Purity
+                </label>
+
+                <select id="purity">
+
+                    <option value="0.75">
+                        18K
+                    </option>
+
+                    <option value="0.833">
+                        20K
+                    </option>
+
+                    <option value="0.916"
+                            selected>
+                        22K
+                    </option>
+
+                    <option value="0.999">
+                        24K
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    22K Gold Rate / Gram
+                </label>
+
+                <input
+                    id="goldRate"
+                    type="number"
+                    value="9850">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Loan-to-Value %
+                </label>
+
+                <input
+                    id="ltv"
+                    type="number"
+                    value="75">
+
+            </div>
+
+        </div>
+
+        <button class="primary"
+                onclick="calculateGoldLoan()">
+
+            Calculate Eligibility
+
+        </button>
+
+        <div class="calc-result">
+
+            <span>
+                Estimated Gold Value
+            </span>
+
+            <strong id="goldValue">
+                ₹0
+            </strong>
+
+            <span style="display:block;margin-top:12px">
+                Maximum Eligible Loan
+            </span>
+
+            <strong id="eligibleLoan">
+                ₹0
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     REPORTS
+===================================================== -->
+
+<section id="reports"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h3>
+                Business Reports
+            </h3>
+
+        </div>
+
+        <div class="quick-grid">
+
+            <button class="quick"
+                    onclick="showToast('Daily report generated')">
+
+                <div class="qicon">
+                    ₹
+                </div>
+
+                <strong>
+                    Daily Collection
+                </strong>
+
+                <span>
+                    Today's payment report
+                </span>
+
+            </button>
+
+            <button class="quick"
+                    onclick="showToast('Loan portfolio generated')">
+
+                <div class="qicon">
+                    ▣
+                </div>
+
+                <strong>
+                    Loan Portfolio
+                </strong>
+
+                <span>
+                    Active loan summary
+                </span>
+
+            </button>
+
+            <button class="quick"
+                    onclick="showToast('Overdue report generated')">
+
+                <div class="qicon">
+                    ◷
+                </div>
+
+                <strong>
+                    Overdue Loans
+                </strong>
+
+                <span>
+                    Accounts requiring attention
+                </span>
+
+            </button>
+
+            <button class="quick"
+                    onclick="showToast('Gold inventory generated')">
+
+                <div class="qicon">
+                    ◈
+                </div>
+
+                <strong>
+                    Gold Inventory
+                </strong>
+
+                <span>
+                    Pledged gold report
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     RECEIPT BRANDING
+===================================================== -->
+
+<section id="branding"
+         class="section">
+
+    <div class="panel">
+
+        <div class="panel-header">
+
+            <h3>
+                Receipt Branding
+            </h3>
+
+        </div>
+
+        <p style="color:var(--muted);font-size:11px;margin-bottom:16px">
+            Upload the Lord Murugan and Vinayagar images once — they'll appear
+            on every printed / downloaded receipt header and are saved on this
+            device.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="upload-field">
+
+                <label>
+                    Lord Murugan Photo
+                </label>
+
+                <div class="upload-row">
+
+                    <div class="upload-preview"
+                         id="muruganPreview">
+                        None
+                    </div>
+
+                    <div class="upload-actions">
+
+                        <input type="file"
+                               id="muruganPhoto"
+                               accept="image/*"
+                               style="display:none"
+                               onchange="handleDeityUpload(this,'muruganPreview','murugan')">
+
+                        <button type="button"
+                                class="upload-btn"
+                                onclick="document.getElementById('muruganPhoto').click()">
+                            📷 Upload
+                        </button>
+
+                        <button type="button"
+                                class="upload-clear"
+                                onclick="clearDeityUpload('muruganPhoto','muruganPreview','murugan')">
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="upload-field">
+
+                <label>
+                    Lord Vinayagar Photo
+                </label>
+
+                <div class="upload-row">
+
+                    <div class="upload-preview"
+                         id="vinayagarPreview">
+                        None
+                    </div>
+
+                    <div class="upload-actions">
+
+                        <input type="file"
+                               id="vinayagarPhoto"
+                               accept="image/*"
+                               style="display:none"
+                               onchange="handleDeityUpload(this,'vinayagarPreview','vinayagar')">
+
+                        <button type="button"
+                                class="upload-btn"
+                                onclick="document.getElementById('vinayagarPhoto').click()">
+                            📷 Upload
+                        </button>
+
+                        <button type="button"
+                                class="upload-clear"
+                                onclick="clearDeityUpload('vinayagarPhoto','vinayagarPreview','vinayagar')">
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+</main>
+
+<!-- =====================================================
+     CREATE LOAN MODAL
+===================================================== -->
+
+<div class="modal"
+     id="loanModal">
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+
+            <h2>
+                Create New Gold Loan
+            </h2>
+
+            <button class="close"
+                    onclick="closeLoanModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+
+                <label>
+                    Customer Name *
+                </label>
+
+                <input
+                    id="loanCustomer"
+                    placeholder="Enter customer name">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Customer Phone Number *
+                </label>
+
+                <input
+                    id="loanPhone"
+                    type="tel"
+                    maxlength="10"
+                    placeholder="10-digit mobile number">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Gold Weight (grams) *
+                </label>
+
+                <input
+                    id="loanWeight"
+                    type="number"
+                    step="0.01"
+                    placeholder="Example: 25.40">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Purity *
+                </label>
+
+                <select id="loanPurity">
+
+                    <option value="18">
+                        18K
+                    </option>
+
+                    <option value="20">
+                        20K
+                    </option>
+
+                    <option value="22"
+                            selected>
+                        22K
+                    </option>
+
+                    <option value="24">
+                        24K
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Gold Rate / Gram
+                </label>
+
+                <input
+                    id="loanGoldRate"
+                    type="number"
+                    value="9850">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Loan Amount *
+                </label>
+
+                <input
+                    id="loanAmount"
+                    type="number"
+                    placeholder="Enter loan amount">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Interest Rate (%)
+                </label>
+
+                <input
+                    id="loanInterest"
+                    type="number"
+                    value="12">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Loan Duration
+                </label>
+
+                <select id="loanDuration">
+
+                    <option value="3">
+                        3 Months
+                    </option>
+
+                    <option value="6">
+                        6 Months
+                    </option>
+
+                    <option value="9">
+                        9 Months
+                    </option>
+
+                    <option value="12"
+                            selected>
+                        12 Months
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Locker / Packet Number
+                </label>
+
+                <input
+                    id="lockerNumber"
+                    placeholder="Example: LKR-204">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    ID Proof
+                </label>
+
+                <select id="idProof">
+
+                    <option>
+                        Aadhaar
+                    </option>
+
+                    <option>
+                        PAN
+                    </option>
+
+                    <option>
+                        Driving Licence
+                    </option>
+
+                    <option>
+                        Voter ID
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="form-grid"
+             style="margin-top:13px">
+
+            <div class="upload-field">
+
+                <label>
+                    Customer Photo
+                </label>
+
+                <div class="upload-row">
+
+                    <div class="upload-preview"
+                         id="customerPhotoPreview">
+                        No Photo
+                    </div>
+
+                    <div class="upload-actions">
+
+                        <input type="file"
+                               id="loanCustomerPhoto"
+                               accept="image/*"
+                               capture="environment"
+                               style="display:none"
+                               onchange="handlePhotoUpload(this,'customerPhotoPreview')">
+
+                        <button type="button"
+                                class="upload-btn"
+                                onclick="document.getElementById('loanCustomerPhoto').click()">
+                            📷 Capture / Upload
+                        </button>
+
+                        <button type="button"
+                                class="upload-clear"
+                                onclick="clearPhotoUpload('loanCustomerPhoto','customerPhotoPreview','No Photo')">
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="upload-field">
+
+                <label>
+                    Pledged Gold Photo
+                </label>
+
+                <div class="upload-row">
+
+                    <div class="upload-preview"
+                         id="goldPhotoPreview">
+                        No Photo
+                    </div>
+
+                    <div class="upload-actions">
+
+                        <input type="file"
+                               id="loanGoldPhoto"
+                               accept="image/*"
+                               capture="environment"
+                               style="display:none"
+                               onchange="handlePhotoUpload(this,'goldPhotoPreview')">
+
+                        <button type="button"
+                                class="upload-btn"
+                                onclick="document.getElementById('loanGoldPhoto').click()">
+                            📷 Capture / Upload
+                        </button>
+
+                        <button type="button"
+                                class="upload-clear"
+                                onclick="clearPhotoUpload('loanGoldPhoto','goldPhotoPreview','No Photo')">
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="upload-field"
+                 style="grid-column:1/-1">
+
+                <label>
+                    Customer Signature
+                </label>
+
+                <div class="upload-row">
+
+                    <div class="upload-preview sig"
+                         id="signaturePreview">
+                        No Signature
+                    </div>
+
+                    <div class="upload-actions">
+
+                        <input type="file"
+                               id="loanSignature"
+                               accept="image/*"
+                               style="display:none"
+                               onchange="handlePhotoUpload(this,'signaturePreview')">
+
+                        <button type="button"
+                                class="upload-btn"
+                                onclick="document.getElementById('loanSignature').click()">
+                            ✎ Upload Signature
+                        </button>
+
+                        <button type="button"
+                                class="upload-clear"
+                                onclick="clearPhotoUpload('loanSignature','signaturePreview','No Signature')">
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="calc-result"
+             style="margin-top:20px">
+
+            <span>
+                Estimated Gold Value
+            </span>
+
+            <strong id="loanGoldValue">
+                ₹0
+            </strong>
+
+            <span style="display:block;margin-top:10px">
+                Loan Amount
+            </span>
+
+            <strong id="loanPreviewAmount">
+                ₹0
+            </strong>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button class="secondary"
+                    onclick="closeLoanModal()">
+
+                Cancel
+
+            </button>
+
+            <button class="primary"
+                    style="margin:0"
+                    onclick="createLoan()">
+
+                Create Loan & Generate Receipt
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     CUSTOMER MODAL
+===================================================== -->
+
+<div class="modal"
+     id="customerModal">
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+
+            <h2>
+                Register Customer
+            </h2>
+
+            <button class="close"
+                    onclick="closeCustomerModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+
+                <label>
+                    Full Name
+                </label>
+
+                <input
+                    id="customerName"
+                    placeholder="Customer full name">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Mobile Number
+                </label>
+
+                <input
+                    id="customerPhone"
+                    maxlength="10"
+                    placeholder="10-digit mobile">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Government ID
+                </label>
+
+                <input
+                    placeholder="ID number">
+
+            </div>
+
+            <div class="field">
+
+                <label>
+                    Date of Birth
+                </label>
+
+                <input type="date">
+
+            </div>
+
+            <div class="field"
+                 style="grid-column:1/-1">
+
+                <label>
+                    Address
+                </label>
+
+                <input
+                    placeholder="Customer address">
+
+            </div>
+
+        </div>
+
+        <div class="upload-field"
+             style="margin-top:13px">
+
+            <label>
+                Customer Photo
+            </label>
+
+            <div class="upload-row">
+
+                <div class="upload-preview"
+                     id="regCustomerPhotoPreview">
+                    No Photo
+                </div>
+
+                <div class="upload-actions">
+
+                    <input type="file"
+                           id="regCustomerPhoto"
+                           accept="image/*"
+                           capture="environment"
+                           style="display:none"
+                           onchange="handlePhotoUpload(this,'regCustomerPhotoPreview')">
+
+                    <button type="button"
+                            class="upload-btn"
+                            onclick="document.getElementById('regCustomerPhoto').click()">
+                        📷 Capture / Upload
+                    </button>
+
+                    <button type="button"
+                            class="upload-clear"
+                            onclick="clearPhotoUpload('regCustomerPhoto','regCustomerPhotoPreview','No Photo')">
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button class="secondary"
+                    onclick="closeCustomerModal()">
+                Cancel
+            </button>
+
+            <button class="primary"
+                    style="margin:0"
+                    onclick="addCustomer()">
+                Save Customer
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     RECEIPT MODAL
+===================================================== -->
+
+<div class="modal receipt-modal"
+     id="receiptModal">
+
+    <div class="modal-box">
+
+        <div class="modal-head">
+
+            <h2>
+                Loan Receipt
+            </h2>
+
+            <button class="close"
+                    onclick="closeReceiptModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div id="receiptContent">
+
+            <div class="receipt">
+
+                <div class="receipt-header">
+
+                    <div class="deity-img"
+                         id="receiptMuruganImg">
+                        🕉
+                    </div>
+
+                    <div class="receipt-brand">
+
+                        <div class="receipt-logo">
+                            K
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                Kumaran Gold Loan
+                            </h2>
+
+                            <small>
+                                TRUSTED GOLD LOAN SERVICES
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="receipt-title">
+
+                        <strong>
+                            LOAN RECEIPT
+                        </strong>
+
+                        <span id="receiptDate">
+                            26 Aug 2026
+                        </span>
+
+                    </div>
+
+                    <div class="deity-img"
+                         id="receiptVinayagarImg">
+                        🕉
+                    </div>
+
+                </div>
+
+                <div class="receipt-body">
+
+                    <div class="receipt-license">
+
+                        <strong>Kumaran Gold Loan</strong> —
+                        License No: 06/2024-2025<br>
+
+                        4A Elangovaldigal Nagar, Malumichampatty -
+                        Pothanur Main Road, Malumichampatty Village,
+                        Coimbatore - 641050<br>
+
+                        Contact: 7010068805
+
+                    </div>
+
+                    <div class="receipt-info">
+
+                        <div class="info-box">
+
+                            <span>
+                                Customer Name
+                            </span>
+
+                            <strong id="receiptCustomer">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="info-box">
+
+                            <span>
+                                Mobile Number
+                            </span>
+
+                            <strong id="receiptPhone">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="info-box">
+
+                            <span>
+                                Loan ID
+                            </span>
+
+                            <strong id="receiptLoanId">
+                                -
+                            </strong>
+
+                        </div>
+
+                        <div class="info-box">
+
+                            <span>
+                                Packet / Locker
+                            </span>
+
+                            <strong id="receiptLocker">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="receipt-photos"
+                         style="grid-template-columns:1fr 1fr">
+
+                        <div class="photo-box">
+                            <span>Customer Photo</span>
+                            <div class="photo-frame"
+                                 id="receiptCustomerPhoto">
+                                No Photo
+                            </div>
+                        </div>
+
+                        <div class="photo-box">
+                            <span>Pledged Gold Photo</span>
+                            <div class="photo-frame"
+                                 id="receiptGoldPhoto">
+                                No Photo
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <table class="receipt-table">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>
+                                Description
+                            </th>
+
+                            <th>
+                                Details
+                            </th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        <tr>
+
+                            <td>
+                                Gold Weight
+                            </td>
+
+                            <td id="receiptWeight">
+                                -
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                Gold Purity
+                            </td>
+
+                            <td id="receiptPurity">
+                                -
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                Gold Rate
+                            </td>
+
+                            <td id="receiptRate">
+                                -
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                Estimated Gold Value
+                            </td>
+
+                            <td id="receiptGoldValue">
+                                -
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                Interest Rate
+                            </td>
+
+                            <td id="receiptInterest">
+                                -
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>
+                                Loan Duration
+                            </td>
+
+                            <td id="receiptDuration">
+                                -
+                            </td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div class="receipt-total">
+
+                        <span>
+                            TOTAL LOAN AMOUNT
+                        </span>
+
+                        <strong id="receiptAmount">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                    <div class="receipt-note">
+
+                        <strong>
+                            Important:
+                        </strong>
+
+                        Please retain this receipt for your records.
+                        Loan terms, interest calculations, repayment
+                        schedules and applicable charges are subject to
+                        the agency's applicable agreement and policies.
+
+                    </div>
+
+                    <div class="sign-seal">
+
+                        <div class="sign-box">
+                            <div class="sign-line"></div>
+                            <span>Customer Signature</span>
+                        </div>
+
+                        <div class="sign-box">
+                            <div class="sign-line"></div>
+                            <span>Seal / Stamp</span>
+                        </div>
+
+                        <div class="sign-box">
+                            <div class="sign-line"></div>
+                            <span>Authorized Signatory</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="receipt-footer">
+
+                    <div class="foot-row">
+
+                        <span>
+                            Kumaran Gold Loan
+                        </span>
+
+                        <span>
+                            Computer Generated Receipt
+                        </span>
+
+                    </div>
+
+                    <div class="foot-contact">
+                        Phone No: 0422-2680787 &nbsp;|&nbsp; Cell: 9688080787, 7010068805
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- MESSAGE PREVIEW -->
+
+        <div class="message-preview"
+             id="messagePreview">
+        </div>
+
+        <div class="modal-actions"
+             style="justify-content:center;flex-wrap:wrap">
+
+            <button class="secondary"
+                    onclick="printReceipt()">
+
+                🖨 Print Receipt
+
+            </button>
+
+            <button class="secondary"
+                    onclick="downloadReceipt()">
+
+                ↓ Download Receipt
+
+            </button>
+
+            <button class="secondary"
+                    onclick="copyMessage()">
+
+                📋 Copy Message
+
+            </button>
+
+            <button class="success-btn"
+                    onclick="sendWhatsApp()">
+
+                💬 Send via WhatsApp
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+
+<div class="toast"
+     id="toast">
+    Success
+</div>
+
+<script>
+
+/* =====================================================
+   GLOBAL DATA
+===================================================== */
+
+let currentLoan = null;
+
+let loanCounter = 10284;
+
+let uploadedPhotos = {
+
+    customerPhoto:null,
+
+    goldPhoto:null,
+
+    signature:null
+
+};
+
+let deityImages = {
+
+    murugan:localStorage.getItem("deity_murugan") || null,
+
+    vinayagar:localStorage.getItem("deity_vinayagar") || null
+
+};
+
+
+/* =====================================================
+   SECTION NAVIGATION
+===================================================== */
+
+function showSection(id, element){
+
+    document.querySelectorAll(".section")
+        .forEach(section =>
+            section.classList.remove("active")
+        );
+
+    const section = document.getElementById(id);
+
+    if(section){
+        section.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-item")
+        .forEach(item =>
+            item.classList.remove("active")
+        );
+
+    if(element){
+        element.classList.add("active");
+    }
+
+    const titles = {
+
+        dashboard:"Dashboard",
+
+        customers:"Customers",
+
+        loans:"Gold Loans",
+
+        payments:"Payments",
+
+        calculator:"Gold Calculator",
+
+        reports:"Reports",
+
+        branding:"Receipt Branding"
+
+    };
+
+    document.getElementById("pageTitle")
+        .textContent = titles[id] || "Dashboard";
+
+}
+
+
+/* =====================================================
+   LOAN MODAL
+===================================================== */
+
+function openLoanModal(){
+
+    document.getElementById("loanModal")
+        .classList.add("show");
+
+    updateLoanPreview();
+
+}
+
+function closeLoanModal(){
+
+    document.getElementById("loanModal")
+        .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   CUSTOMER MODAL
+===================================================== */
+
+function openCustomerModal(){
+
+    document.getElementById("customerModal")
+        .classList.add("show");
+
+}
+
+function closeCustomerModal(){
+
+    document.getElementById("customerModal")
+        .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   PHOTO / SIGNATURE UPLOAD HANDLERS
+===================================================== */
+
+function handlePhotoUpload(input, previewId){
+
+    const file =
+        input.files && input.files[0];
+
+    if(!file){
+
+        return;
+
+    }
+
+    const reader =
+        new FileReader();
+
+    reader.onload = function(event){
+
+        const dataUrl =
+            event.target.result;
+
+        const preview =
+            document.getElementById(previewId);
+
+        preview.innerHTML =
+            `<img src="${dataUrl}" alt="preview">`;
+
+        if(previewId === "customerPhotoPreview"){
+            uploadedPhotos.customerPhoto = dataUrl;
+        }
+
+        if(previewId === "goldPhotoPreview"){
+            uploadedPhotos.goldPhoto = dataUrl;
+        }
+
+        if(previewId === "signaturePreview"){
+            uploadedPhotos.signature = dataUrl;
+        }
+
+        if(previewId === "regCustomerPhotoPreview"){
+            uploadedPhotos.regCustomerPhoto = dataUrl;
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+function clearPhotoUpload(inputId, previewId, placeholderText){
+
+    document.getElementById(inputId).value = "";
+
+    document.getElementById(previewId).textContent =
+        placeholderText;
+
+    if(previewId === "customerPhotoPreview"){
+        uploadedPhotos.customerPhoto = null;
+    }
+
+    if(previewId === "goldPhotoPreview"){
+        uploadedPhotos.goldPhoto = null;
+    }
+
+    if(previewId === "signaturePreview"){
+        uploadedPhotos.signature = null;
+    }
+
+    if(previewId === "regCustomerPhotoPreview"){
+        uploadedPhotos.regCustomerPhoto = null;
+    }
+
+}
+
+
+/* =====================================================
+   DEITY IMAGE UPLOAD (RECEIPT BRANDING)
+===================================================== */
+
+function handleDeityUpload(input, previewId, key){
+
+    const file =
+        input.files && input.files[0];
+
+    if(!file){
+
+        return;
+
+    }
+
+    const reader =
+        new FileReader();
+
+    reader.onload = function(event){
+
+        const dataUrl =
+            event.target.result;
+
+        document.getElementById(previewId).innerHTML =
+            `<img src="${dataUrl}" alt="${key}">`;
+
+        deityImages[key] = dataUrl;
+
+        localStorage.setItem("deity_" + key, dataUrl);
+
+        applyDeityImagesToReceipt();
+
+        showToast(
+            (key === "murugan" ? "Murugan" : "Vinayagar") +
+            " photo saved"
+        );
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+function clearDeityUpload(inputId, previewId, key){
+
+    document.getElementById(inputId).value = "";
+
+    document.getElementById(previewId).textContent = "None";
+
+    deityImages[key] = null;
+
+    localStorage.removeItem("deity_" + key);
+
+    applyDeityImagesToReceipt();
+
+}
+
+function applyDeityImagesToReceipt(){
+
+    const murugan =
+        document.getElementById("receiptMuruganImg");
+
+    const vinayagar =
+        document.getElementById("receiptVinayagarImg");
+
+    murugan.innerHTML =
+        deityImages.murugan
+        ? `<img src="${deityImages.murugan}" alt="Lord Murugan">`
+        : "🕉";
+
+    vinayagar.innerHTML =
+        deityImages.vinayagar
+        ? `<img src="${deityImages.vinayagar}" alt="Lord Vinayagar">`
+        : "🕉";
+
+}
+
+function loadDeityBrandingUI(){
+
+    if(deityImages.murugan){
+
+        document.getElementById("muruganPreview").innerHTML =
+            `<img src="${deityImages.murugan}" alt="Lord Murugan">`;
+
+    }
+
+    if(deityImages.vinayagar){
+
+        document.getElementById("vinayagarPreview").innerHTML =
+            `<img src="${deityImages.vinayagar}" alt="Lord Vinayagar">`;
+
+    }
+
+    applyDeityImagesToReceipt();
+
+}
+
+
+/* =====================================================
+   FORMAT MONEY
+===================================================== */
+
+function money(value){
+
+    return "₹" +
+        Number(value || 0)
+        .toLocaleString("en-IN",{
+            maximumFractionDigits:0
+        });
+
+}
+
+
+/* =====================================================
+   PURITY FACTOR
+===================================================== */
+
+function getPurityFactor(purity){
+
+    const factors = {
+
+        18:0.75,
+
+        20:0.833,
+
+        22:0.916,
+
+        24:0.999
+
+    };
+
+    return factors[purity] || .916;
+
+}
+
+
+/* =====================================================
+   LIVE LOAN PREVIEW
+===================================================== */
+
+function updateLoanPreview(){
+
+    const weight =
+        Number(document.getElementById("loanWeight").value);
+
+    const purity =
+        Number(document.getElementById("loanPurity").value);
+
+    const rate =
+        Number(document.getElementById("loanGoldRate").value);
+
+    const amount =
+        Number(document.getElementById("loanAmount").value);
+
+    if(weight && rate){
+
+        const selectedRate =
+            rate *
+            (getPurityFactor(purity) / .916);
+
+        const goldValue =
+            weight * selectedRate;
+
+        document.getElementById("loanGoldValue")
+            .textContent = money(goldValue);
+
+    }else{
+
+        document.getElementById("loanGoldValue")
+            .textContent = "₹0";
+
+    }
+
+    document.getElementById("loanPreviewAmount")
+        .textContent = money(amount);
+
+}
+
+
+/* =====================================================
+   LISTEN FOR FORM CHANGES
+===================================================== */
+
+[
+    "loanWeight",
+    "loanPurity",
+    "loanGoldRate",
+    "loanAmount"
+].forEach(id => {
+
+    document.getElementById(id)
+        .addEventListener("input",updateLoanPreview);
+
+});
+
+
+/* =====================================================
+   CREATE LOAN
+===================================================== */
+
+function createLoan(){
+
+    const customer =
+        document.getElementById("loanCustomer")
+        .value.trim();
+
+    const phone =
+        document.getElementById("loanPhone")
+        .value.trim();
+
+    const weight =
+        Number(document.getElementById("loanWeight").value);
+
+    const purity =
+        Number(document.getElementById("loanPurity").value);
+
+    const rate =
+        Number(document.getElementById("loanGoldRate").value);
+
+    const amount =
+        Number(document.getElementById("loanAmount").value);
+
+    const interest =
+        Number(document.getElementById("loanInterest").value);
+
+    const duration =
+        Number(document.getElementById("loanDuration").value);
+
+    const locker =
+        document.getElementById("lockerNumber")
+        .value.trim() || "Not Assigned";
+
+
+    /* VALIDATION */
+
+    if(!customer){
+
+        alert("Please enter customer name.");
+
+        return;
+
+    }
+
+    if(!/^[6-9]\d{9}$/.test(phone)){
+
+        alert(
+            "Please enter a valid 10-digit Indian mobile number."
+        );
+
+        return;
+
+    }
+
+    if(!weight || weight <= 0){
+
+        alert("Please enter valid gold weight.");
+
+        return;
+
+    }
+
+    if(!amount || amount <= 0){
+
+        alert("Please enter the loan amount.");
+
+        return;
+
+    }
+
+
+    /* GOLD VALUE */
+
+    const selectedRate =
+        rate *
+        (getPurityFactor(purity) / .916);
+
+    const goldValue =
+        weight * selectedRate;
+
+
+    /* LOAN ID */
+
+    loanCounter++;
+
+    const loanId =
+        "KL-" + loanCounter;
+
+
+    /* DATE */
+
+    const today =
+        new Date();
+
+    const dateText =
+        today.toLocaleDateString(
+            "en-IN",
+            {
+                day:"2-digit",
+                month:"short",
+                year:"numeric"
+            }
+        );
+
+
+    /* DUE DATE */
+
+    const dueDate =
+        new Date(today);
+
+    dueDate.setMonth(
+        dueDate.getMonth() + duration
+    );
+
+    const dueDateText =
+        dueDate.toLocaleDateString(
+            "en-IN",
+            {
+                day:"2-digit",
+                month:"short",
+                year:"numeric"
+            }
+        );
+
+
+    /* STORE CURRENT LOAN */
+
+    currentLoan = {
+
+        loanId,
+
+        customer,
+
+        phone,
+
+        weight,
+
+        purity,
+
+        rate,
+
+        goldValue,
+
+        amount,
+
+        interest,
+
+        duration,
+
+        locker,
+
+        dateText,
+
+        dueDateText,
+
+        customerPhoto:uploadedPhotos.customerPhoto,
+
+        goldPhoto:uploadedPhotos.goldPhoto,
+
+        signature:uploadedPhotos.signature
+
+    };
+
+
+    /* CLOSE CREATE FORM */
+
+    closeLoanModal();
+
+
+    /* ADD TO TABLE */
+
+    addLoanToTables(currentLoan);
+
+
+    /* GENERATE RECEIPT */
+
+    generateReceipt(currentLoan);
+
+
+    /* UPDATE STATS */
+
+    const active =
+        document.getElementById("activeLoans");
+
+    active.textContent =
+        Number(active.textContent) + 1;
+
+
+    /* RESET UPLOAD PREVIEWS FOR NEXT LOAN */
+
+    clearPhotoUpload("loanCustomerPhoto","customerPhotoPreview","No Photo");
+
+    clearPhotoUpload("loanGoldPhoto","goldPhotoPreview","No Photo");
+
+    clearPhotoUpload("loanSignature","signaturePreview","No Signature");
+
+
+    showToast(
+        "Loan created successfully!"
+    );
+
+}
+
+
+/* =====================================================
+   ADD LOAN TO DASHBOARD + LOAN TABLE
+===================================================== */
+
+function addLoanToTables(loan){
+
+    const initials =
+        loan.customer
+        .split(" ")
+        .map(word => word[0])
+        .join("")
+        .substring(0,2)
+        .toUpperCase();
+
+    const avatarHTML =
+        loan.customerPhoto
+        ? `<img src="${loan.customerPhoto}" alt="${escapeHTML(loan.customer)}">`
+        : initials;
+
+
+    /* DASHBOARD */
+
+    const dashboardTable =
+        document.getElementById(
+            "dashboardLoanTable"
+        );
+
+    const dashboardRow =
+        dashboardTable.insertRow(0);
+
+    dashboardRow.innerHTML = `
+
+        <td>
+
+            <div class="customer">
+
+                <div class="customer-avatar">
+                    ${avatarHTML}
+                </div>
+
+                ${escapeHTML(loan.customer)}
+
+            </div>
+
+        </td>
+
+        <td>
+            ${loan.loanId}
+        </td>
+
+        <td>
+            ${money(loan.amount)}
+        </td>
+
+        <td>
+            ${loan.weight} g
+        </td>
+
+        <td>
+
+            <span class="status active">
+                Active
+            </span>
+
+        </td>
+
+    `;
+
+
+    /* LOAN TABLE */
+
+    const loanTable =
+        document.getElementById("loanTable");
+
+    const row =
+        loanTable.insertRow(0);
+
+    row.innerHTML = `
+
+        <td>
+            ${loan.loanId}
+        </td>
+
+        <td>
+            ${escapeHTML(loan.customer)}
+        </td>
+
+        <td>
+            ${loan.weight} g
+        </td>
+
+        <td>
+            ${loan.purity}K
+        </td>
+
+        <td>
+            ${money(loan.amount)}
+        </td>
+
+        <td>
+            ${loan.interest}%
+        </td>
+
+        <td>
+
+            <span class="status active">
+                Active
+            </span>
+
+        </td>
+
+    `;
+
+}
+
+
+/* =====================================================
+   GENERATE RECEIPT
+===================================================== */
+
+function generateReceipt(loan){
+
+    document.getElementById("receiptCustomer")
+        .textContent = loan.customer;
+
+    document.getElementById("receiptPhone")
+        .textContent = loan.phone;
+
+    document.getElementById("receiptLoanId")
+        .textContent = loan.loanId;
+
+    document.getElementById("receiptLocker")
+        .textContent = loan.locker;
+
+    document.getElementById("receiptWeight")
+        .textContent = loan.weight + " grams";
+
+    document.getElementById("receiptPurity")
+        .textContent = loan.purity + "K";
+
+    document.getElementById("receiptRate")
+        .textContent = money(loan.rate) + " / gram";
+
+    document.getElementById("receiptGoldValue")
+        .textContent = money(loan.goldValue);
+
+    document.getElementById("receiptInterest")
+        .textContent = loan.interest + "%";
+
+    document.getElementById("receiptDuration")
+        .textContent =
+        loan.duration + " Months";
+
+    document.getElementById("receiptAmount")
+        .textContent =
+        money(loan.amount);
+
+    document.getElementById("receiptDate")
+        .textContent =
+        loan.dateText;
+
+
+    /* PHOTOS */
+
+    setReceiptPhoto(
+        "receiptCustomerPhoto",
+        loan.customerPhoto,
+        "No Photo"
+    );
+
+    setReceiptPhoto(
+        "receiptGoldPhoto",
+        loan.goldPhoto,
+        "No Photo"
+    );
+
+
+    /* MESSAGE */
+
+    const message = buildCustomerMessage(loan);
+
+    document.getElementById("messagePreview")
+        .textContent =
+        "Customer Message Preview\n\n" +
+        message;
+
+
+    /* SHOW */
+
+    document.getElementById("receiptModal")
+        .classList.add("show");
+
+}
+
+
+/* =====================================================
+   SET RECEIPT PHOTO FRAME
+===================================================== */
+
+function setReceiptPhoto(elementId, dataUrl, placeholderText){
+
+    const frame =
+        document.getElementById(elementId);
+
+    if(dataUrl){
+
+        frame.innerHTML =
+            `<img src="${dataUrl}" alt="${placeholderText}">`;
+
+    }else{
+
+        frame.textContent =
+            placeholderText;
+
+    }
+
+}
+
+
+/* =====================================================
+   CUSTOMER MESSAGE
+===================================================== */
+
+function buildCustomerMessage(loan){
+
+    return `Dear ${loan.customer},
+
+Thank you for choosing Kumaran Gold Loan.
+
+Your gold loan has been successfully created.
+
+Loan ID: ${loan.loanId}
+Gold Weight: ${loan.weight} g
+Gold Purity: ${loan.purity}K
+Gold Value: ${money(loan.goldValue)}
+Loan Amount: ${money(loan.amount)}
+Interest Rate: ${loan.interest}%
+Loan Period: ${loan.duration} Months
+Due Date: ${loan.dueDateText}
+
+Please retain this message for your records.
+
+Regards,
+Kumaran Gold Loan`;
+}
+
+
+/* =====================================================
+   SEND WHATSAPP
+===================================================== */
+
+function sendWhatsApp(){
+
+    if(!currentLoan){
+
+        alert("No loan receipt available.");
+
+        return;
+
+    }
+
+    const message =
+        buildCustomerMessage(currentLoan);
+
+    /*
+       WhatsApp click-to-chat.
+
+       This opens WhatsApp with the message
+       already prepared.
+
+       The customer/staff still has to press
+       Send inside WhatsApp.
+    */
+
+    const url =
+        "https://wa.me/91" +
+        currentLoan.phone +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+    showToast(
+        "WhatsApp message prepared"
+    );
+
+}
+
+
+/* =====================================================
+   COPY MESSAGE
+===================================================== */
+
+async function copyMessage(){
+
+    if(!currentLoan){
+
+        return;
+
+    }
+
+    const message =
+        buildCustomerMessage(currentLoan);
+
+    try{
+
+        await navigator.clipboard.writeText(message);
+
+        showToast(
+            "Customer message copied"
+        );
+
+    }catch(error){
+
+        alert(
+            "Unable to copy automatically. Please copy the message manually."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   PRINT RECEIPT
+===================================================== */
+
+function printReceipt(){
+
+    window.print();
+
+}
+
+
+/* =====================================================
+   DOWNLOAD RECEIPT
+===================================================== */
+
+function downloadReceipt(){
+
+    if(!currentLoan){
+
+        return;
+
+    }
+
+    const receipt =
+        document.getElementById(
+            "receiptContent"
+        ).innerHTML;
+
+
+    const html = `
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+Kumaran Gold Loan Receipt - ${currentLoan.loanId}
+</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#eee;
+    padding:30px;
+}
+
+.receipt{
+    max-width:760px;
+    margin:auto;
+    background:white;
+    color:#18202a;
+}
+
+.receipt-header{
+    padding:20px 25px;
+    background:#201805;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.deity-img{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    overflow:hidden;
+    flex-shrink:0;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.25);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+}
+
+.deity-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.receipt-body{
+    padding:25px;
+}
+
+.receipt-license{
+    padding:12px;
+    background:#f7f7f5;
+    border:1px solid #ddd;
+    font-size:9px;
+    line-height:1.7;
+    color:#4a4a45;
+    margin-bottom:15px;
+}
+
+.receipt-license strong{
+    color:#26303a;
+}
+
+.receipt-info{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.info-box{
+    padding:12px;
+    background:#f7f7f5;
+    border:1px solid #ddd;
+}
+
+.info-box span{
+    display:block;
+    font-size:9px;
+    color:#777;
+}
+
+.info-box strong{
+    font-size:12px;
+}
+
+.receipt-photos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:15px;
+}
+
+.photo-box{
+    padding:10px;
+    background:#f7f7f5;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+.photo-box span{
+    display:block;
+    font-size:9px;
+    color:#777;
+    margin-bottom:6px;
+}
+
+.photo-frame{
+    width:100%;
+    height:90px;
+    background:#eee;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    font-size:9px;
+    color:#999;
+}
+
+.photo-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.receipt-table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+.receipt-table th,
+.receipt-table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+.receipt-total{
+    padding:18px;
+    margin-top:20px;
+    background:#f8f0d9;
+    display:flex;
+    justify-content:space-between;
+}
+
+.sign-seal{
+    margin-top:26px;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:14px;
+}
+
+.sign-box{
+    text-align:center;
+}
+
+.sign-line{
+    height:52px;
+    border:1px dashed #c9c2ab;
+    border-radius:6px;
+    background:#fcfbf7;
+}
+
+.sign-box span{
+    display:block;
+    margin-top:6px;
+    font-size:8px;
+    letter-spacing:.4px;
+    color:#6a6a63;
+    text-transform:uppercase;
+}
+
+.receipt-footer{
+    padding:15px;
+    background:#f5f5f5;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    font-size:9px;
+    color:#777;
+}
+
+.receipt-footer .foot-row{
+    display:flex;
+    justify-content:space-between;
+}
+
+.receipt-footer .foot-contact{
+    text-align:center;
+    font-weight:700;
+    color:#5c4b17;
+}
+
+</style>
+
+</head>
+
+<body>
+
+${receipt}
+
+</body>
+
+</html>
+
+`;
+
+
+    const blob =
+        new Blob(
+            [html],
+            {
+                type:"text/html"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+    const a =
+        document.createElement("a");
+
+    a.href = url;
+
+    a.download =
+        currentLoan.loanId +
+        "-Kumaran-Gold-Loan-Receipt.html";
+
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+
+    URL.revokeObjectURL(url);
+
+    showToast(
+        "Receipt downloaded"
+    );
+
+}
+
+
+/* =====================================================
+   RECEIPT MODAL
+===================================================== */
+
+function closeReceiptModal(){
+
+    document.getElementById("receiptModal")
+        .classList.remove("show");
+
+}
+
+
+/* =====================================================
+   CUSTOMER CREATION
+===================================================== */
+
+function addCustomer(){
+
+    const name =
+        document.getElementById(
+            "customerName"
+        ).value.trim();
+
+    const phone =
+        document.getElementById(
+            "customerPhone"
+        ).value.trim();
+
+
+    if(!name){
+
+        alert(
+            "Please enter customer name."
+        );
+
+        return;
+
+    }
+
+    if(!/^[6-9]\d{9}$/.test(phone)){
+
+        alert(
+            "Please enter a valid 10-digit mobile number."
+        );
+
+        return;
+
+    }
+
+
+    const customerId =
+        "CUS-" +
+        Math.floor(
+            10000 +
+            Math.random() * 90000
+        );
+
+
+    const table =
+        document.getElementById(
+            "customerTable"
+        );
+
+
+    const row =
+        table.insertRow(0);
+
+
+    row.innerHTML = `
+
+        <td>
+            ${escapeHTML(name)}
+        </td>
+
+        <td>
+            ${customerId}
+        </td>
+
+        <td>
+            ${phone}
+        </td>
+
+        <td>
+            0
+        </td>
+
+        <td>
+            ₹0
+        </td>
+
+        <td>
+
+            <span class="status active">
+                Registered
+            </span>
+
+        </td>
+
+    `;
+
+
+    document.getElementById(
+        "totalCustomers"
+    ).textContent =
+        Number(
+            document.getElementById(
+                "totalCustomers"
+            ).textContent.replace(",","")
+        ) + 1;
+
+
+    closeCustomerModal();
+
+    clearPhotoUpload("regCustomerPhoto","regCustomerPhotoPreview","No Photo");
+
+    showToast(
+        "Customer registered successfully"
+    );
+
+}
+
+
+/* =====================================================
+   CUSTOMER SEARCH
+===================================================== */
+
+function searchCustomers(){
+
+    const query =
+        document.getElementById(
+            "customerSearch"
+        ).value.toLowerCase();
+
+
+    document
+        .querySelectorAll(
+            "#customerTable tr"
+        )
+        .forEach(row => {
+
+            const text =
+                row.innerText.toLowerCase();
+
+            row.style.display =
+                text.includes(query)
+                ? ""
+                : "none";
+
+        });
+
+}
+
+
+/* =====================================================
+   GOLD CALCULATOR
+===================================================== */
+
+function calculateGoldLoan(){
+
+    const weight =
+        Number(
+            document.getElementById(
+                "goldWeight"
+            ).value
+        );
+
+    const purity =
+        Number(
+            document.getElementById(
+                "purity"
+            ).value
+        );
+
+    const rate =
+        Number(
+            document.getElementById(
+                "goldRate"
+            ).value
+        );
+
+    const ltv =
+        Number(
+            document.getElementById(
+                "ltv"
+            ).value
+        );
+
+
+    if(!weight || !rate){
+
+        alert(
+            "Please enter gold weight and gold rate."
+        );
+
+        return;
+
+    }
+
+
+    const selectedRate =
+        rate *
+        (purity / .916);
+
+
+    const goldValue =
+        weight * selectedRate;
+
+
+    const eligibleLoan =
+        goldValue *
+        (ltv / 100);
+
+
+    document.getElementById(
+        "goldValue"
+    ).textContent =
+        money(goldValue);
+
+
+    document.getElementById(
+        "eligibleLoan"
+    ).textContent =
+        money(eligibleLoan);
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+    toast.textContent =
+        message;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    },3000);
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHTML(value){
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        value;
+
+    return div.innerHTML;
+
+}
+
+
+/* =====================================================
+   CLOSE MODALS WHEN CLICKING OUTSIDE
+===================================================== */
+
+window.addEventListener(
+    "click",
+    function(event){
+
+        if(
+            event.target.classList.contains(
+                "modal"
+            )
+        ){
+
+            event.target.classList.remove(
+                "show"
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INITIALIZATION
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        updateLoanPreview();
+
+        loadDeityBrandingUI();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
